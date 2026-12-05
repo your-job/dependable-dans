@@ -262,6 +262,11 @@ ul{margin:0;padding:0;list-style:none}
 .review-solo__who span{font-size:.9rem;opacity:.75}
 .contact-b__meta > div:first-child{display:grid;gap:.8rem;align-content:start}
 .contact-b__meta a{color:inherit;text-underline-offset:3px}
+/* sticky call bar waits until the hero buttons have scrolled away, so the same buttons never show twice */
+@media (max-width:760px){
+  .callbar{transition:transform .3s ease,opacity .3s ease}
+  .callbar.is-hidden{transform:translateY(calc(100% + 1.5rem));opacity:0;pointer-events:none}
+}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [
@@ -699,7 +704,18 @@ ul{margin:0;padding:0;list-style:none}
   }, {passive: false});
 })();
 </script>
-<div class="callbar"><a class="callbar__call" href="tel:+14142043949"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.5l1.5 4.5-2.2 1.4a11 11 0 0 0 4.8 4.8L14 12l4.5 1.5V17A2.5 2.5 0 0 1 16 19.5 13.5 13.5 0 0 1 2.5 6 2.5 2.5 0 0 1 5 3.5z"/></svg><span>Call Dan</span></a><a class="callbar__text" href="sms:+14142043949"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-5 4z"/></svg><span>Text</span></a><a class="callbar__wa" href="https://wa.me/14142043949?text=Hi%20Dan%2C%20I%20found%20your%20website%20and%20have%20a%20repair%20question." target="_blank" rel="noopener" aria-label="WhatsApp Dan"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9.2 8.3c-.4 0-.8.5-.8 1.2 0 2.6 3.4 5.9 6 5.9.7 0 1.2-.4 1.2-.9l-.2-.9-1.6-.7-.8.8c-1-.4-2-1.4-2.5-2.5l.8-.8-.7-1.6z"/></svg><span>WhatsApp</span></a></div>
+<div class="callbar is-hidden"><a class="callbar__call" href="tel:+14142043949"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.5l1.5 4.5-2.2 1.4a11 11 0 0 0 4.8 4.8L14 12l4.5 1.5V17A2.5 2.5 0 0 1 16 19.5 13.5 13.5 0 0 1 2.5 6 2.5 2.5 0 0 1 5 3.5z"/></svg><span>Call Dan</span></a><a class="callbar__text" href="sms:+14142043949"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-5 4z"/></svg><span>Text</span></a><a class="callbar__wa" href="https://wa.me/14142043949?text=Hi%20Dan%2C%20I%20found%20your%20website%20and%20have%20a%20repair%20question." target="_blank" rel="noopener" aria-label="WhatsApp Dan"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9.2 8.3c-.4 0-.8.5-.8 1.2 0 2.6 3.4 5.9 6 5.9.7 0 1.2-.4 1.2-.9l-.2-.9-1.6-.7-.8.8c-1-.4-2-1.4-2.5-2.5l.8-.8-.7-1.6z"/></svg><span>WhatsApp</span></a></div>
+<script>
+/* show the bottom call bar only after the hero's own Call/Text buttons are off screen */
+(function () {
+  var bar = document.querySelector('.callbar'), btns = document.querySelector('.hero-a .btns');
+  if (!bar) return;
+  if (!btns || !('IntersectionObserver' in window)) { bar.classList.remove('is-hidden'); return; }
+  new IntersectionObserver(function (entries) {
+    bar.classList.toggle('is-hidden', entries[0].isIntersecting);
+  }).observe(btns);
+})();
+</script>
 <script>
 /* "Open now" badge, computed in Milwaukee time (Mon-Thu 7-18, Fri 7-12) */
 (function () {
