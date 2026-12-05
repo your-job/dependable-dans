@@ -247,6 +247,9 @@ ul{margin:0;padding:0;list-style:none}
 }
 .contact-b__grid .contact-b__phone{font-size:clamp(2.2rem,5.2vw,4.2rem);white-space:nowrap}
 .contact-b__meta .open-now{display:flex;width:max-content}
+.callbar__wa{background:#25D366;color:#0B2A17!important;border-left:1px solid color-mix(in srgb,var(--primary-ink) 35%,transparent)}
+@media (max-width:760px){.callbar{align-items:stretch}.callbar a{white-space:nowrap}}
+@media (max-width:400px){.callbar a{padding:.85rem .6rem;font-size:.9rem;gap:.35rem}.callbar .ico{width:1.05rem;height:1.05rem}}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [
@@ -272,7 +275,7 @@ ul{margin:0;padding:0;list-style:none}
   {"@type": "Question", "name": "Which neighborhoods does Dan work in?", "acceptedAnswer": {"@type": "Answer", "text": "Bay View, St. Francis, Cudahy, South Milwaukee, Walker's Point, West Allis and Oak Creek. If you live close by but don't see your area, call and ask."}},
   {"@type": "Question", "name": "Is my job too small to call about?", "acceptedAnswer": {"@type": "Answer", "text": "Probably not. Dan takes on the jobs that are too small for a contractor, like one dead outlet, a sticking door or a downspout that came loose."}},
   {"@type": "Question", "name": "When can I reach Dan?", "acceptedAnswer": {"@type": "Answer", "text": "Monday through Saturday, from 7 AM to 6 PM. He doesn't work on Sundays."}},
-  {"@type": "Question", "name": "How do I get a price for my repair?", "acceptedAnswer": {"@type": "Answer", "text": "Call or text (414) 204-3949 with a short description and your neighborhood. Photos of the problem help Dan give you a quicker answer on time and price."}},
+  {"@type": "Question", "name": "How do I get a price for my repair?", "acceptedAnswer": {"@type": "Answer", "text": "Call, text or WhatsApp (414) 204-3949 with a short description and your neighborhood. Photos of the problem help Dan give you a quicker answer on time and price."}},
   {"@type": "Question", "name": "Does Dan work inside and outside the house?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Inside it's plumbing fixes, electrical, doors and trim, painting, backsplashes and floors. Outside it's siding paint, downspouts and storm door hardware."}}]}
 ]}
 </script>
@@ -452,7 +455,7 @@ ul{margin:0;padding:0;list-style:none}
       <details><summary>Which neighborhoods does Dan work in?</summary><p>Bay View, St. Francis, Cudahy, South Milwaukee, Walker&#39;s Point, West Allis and Oak Creek. If you live close by but don&#39;t see your area, call and ask.</p></details>
       <details><summary>Is my job too small to call about?</summary><p>Probably not. Dan takes on the jobs that are too small for a contractor, like one dead outlet, a sticking door or a downspout that came loose.</p></details>
       <details><summary>When can I reach Dan?</summary><p>Monday through Saturday, from 7 AM to 6 PM. He doesn&#39;t work on Sundays.</p></details>
-      <details><summary>How do I get a price for my repair?</summary><p>Call or text (414) 204-3949 with a short description and your neighborhood. Photos of the problem help Dan give you a quicker answer on time and price.</p></details>
+      <details><summary>How do I get a price for my repair?</summary><p>Call, text or WhatsApp (414) 204-3949 with a short description and your neighborhood. Photos of the problem help Dan give you a quicker answer on time and price.</p></details>
       <details><summary>Does Dan work inside and outside the house?</summary><p>Yes. Inside it&#39;s plumbing fixes, electrical, doors and trim, painting, backsplashes and floors. Outside it&#39;s siding paint, downspouts and storm door hardware.</p></details>
     </div>
   </div>
@@ -466,6 +469,7 @@ ul{margin:0;padding:0;list-style:none}
         <div class="btns">
           <a class="btn contact-b__btn" href="tel:+14142043949"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.5l1.5 4.5-2.2 1.4a11 11 0 0 0 4.8 4.8L14 12l4.5 1.5V17A2.5 2.5 0 0 1 16 19.5 13.5 13.5 0 0 1 2.5 6 2.5 2.5 0 0 1 5 3.5z"/></svg>Call Dan</a>
           <a class="btn btn-ghost" href="sms:+14142043949"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-5 4z"/></svg>Text Dan</a>
+          <a class="btn btn-ghost" href="https://wa.me/14142043949?text=Hi%20Dan%2C%20I%20found%20your%20website%20and%20have%20a%20repair%20question." target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9.2 8.3c-.4 0-.8.5-.8 1.2 0 2.6 3.4 5.9 6 5.9.7 0 1.2-.4 1.2-.9l-.2-.9-1.6-.7-.8.8c-1-.4-2-1.4-2.5-2.5l.8-.8-.7-1.6z"/></svg>WhatsApp</a>
           <a class="btn btn-ghost" href="mailto:dependabledanthehandyman@gmail.com?subject=Repair%20request"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Email photos</a>
         </div>
       </div>
@@ -476,7 +480,7 @@ ul{margin:0;padding:0;list-style:none}
         <label>Neighborhood<select name="neighborhood"><option>Bay View</option><option>St. Francis</option><option>Cudahy</option><option>South Milwaukee</option><option>Walker&#39;s Point</option><option>West Allis</option><option>Oak Creek</option><option>Somewhere else nearby</option></select></label>
         <label>What needs fixing?<textarea name="job" placeholder="For example: bathroom faucet drips, and the hallway light stopped working" required></textarea></label>
         <button class="btn btn-primary" type="submit">Send to Dan</button>
-        <p class="form-note">Prefer texting? Send a photo to (414) 204-3949.</p>
+        <p class="form-note">Prefer texting? Send a photo to (414) 204-3949 by text or WhatsApp.</p>
       </form>
     </div>
     <div class="contact-b__meta">
@@ -494,6 +498,7 @@ ul{margin:0;padding:0;list-style:none}
     <div>
       <p class="foot-b__h">Contact</p>
       <p><a href="tel:+14142043949">(414) 204-3949</a></p>
+      <p><a href="https://wa.me/14142043949?text=Hi%20Dan%2C%20I%20found%20your%20website%20and%20have%20a%20repair%20question." target="_blank" rel="noopener">WhatsApp</a></p>
       <p><a href="mailto:dependabledanthehandyman@gmail.com">dependabledanthehandyman@gmail.com</a></p>
       <p>Mon–Sat, 7 AM to 6 PM</p>
     </div>
@@ -671,7 +676,7 @@ ul{margin:0;padding:0;list-style:none}
   }, {passive: false});
 })();
 </script>
-<div class="callbar"><a class="callbar__call" href="tel:+14142043949"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.5l1.5 4.5-2.2 1.4a11 11 0 0 0 4.8 4.8L14 12l4.5 1.5V17A2.5 2.5 0 0 1 16 19.5 13.5 13.5 0 0 1 2.5 6 2.5 2.5 0 0 1 5 3.5z"/></svg><span>Call Dan</span></a><a class="callbar__text" href="sms:+14142043949"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-5 4z"/></svg><span>Text</span></a></div>
+<div class="callbar"><a class="callbar__call" href="tel:+14142043949"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.5l1.5 4.5-2.2 1.4a11 11 0 0 0 4.8 4.8L14 12l4.5 1.5V17A2.5 2.5 0 0 1 16 19.5 13.5 13.5 0 0 1 2.5 6 2.5 2.5 0 0 1 5 3.5z"/></svg><span>Call Dan</span></a><a class="callbar__text" href="sms:+14142043949"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-5 4z"/></svg><span>Text</span></a><a class="callbar__wa" href="https://wa.me/14142043949?text=Hi%20Dan%2C%20I%20found%20your%20website%20and%20have%20a%20repair%20question." target="_blank" rel="noopener" aria-label="WhatsApp Dan"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9.2 8.3c-.4 0-.8.5-.8 1.2 0 2.6 3.4 5.9 6 5.9.7 0 1.2-.4 1.2-.9l-.2-.9-1.6-.7-.8.8c-1-.4-2-1.4-2.5-2.5l.8-.8-.7-1.6z"/></svg><span>WhatsApp</span></a></div>
 <script>
 /* "Open now" badge, computed in Milwaukee time (Mon-Sat 7-18) */
 (function () {
