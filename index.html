@@ -107,18 +107,24 @@ ul{margin:0;padding:0;list-style:none}
 /* full-size photo viewer */
 .zoom-fill{position:absolute;inset:0;display:block;cursor:zoom-in}
 [data-zoom]{cursor:zoom-in}
-.lightbox{padding:0;border:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;margin:0}
-.lightbox::backdrop{background:rgba(0,0,0,.9)}
-.lightbox[open]{display:flex;align-items:center;justify-content:center}
-.lightbox__fig{margin:0;max-width:min(92vw,1100px);display:grid;gap:.7rem;justify-items:center}
-.lightbox__img{max-width:100%;max-height:82vh;width:auto;height:auto;object-fit:contain;border-radius:4px;background:#fff}
-.lightbox__cap{color:#f2f2f2;font-size:.95rem;text-align:center;max-width:60ch}
-.lightbox__btn{position:fixed;z-index:2;display:grid;place-items:center;width:3rem;height:3rem;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:2rem;line-height:1;cursor:pointer}
+.lightbox{padding:0;border:0;background:rgba(8,8,8,.97);max-width:100vw;max-height:100vh;width:100vw;height:100vh;height:100dvh;margin:0;overflow:hidden;color:#fff}
+.lightbox::backdrop{background:rgba(0,0,0,.92);transition:opacity .2s}
+.lightbox[open]{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lightbox__stage{position:relative;width:100%;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.lightbox__img{max-width:min(94vw,1100px);max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:4px;background:#fff;will-change:transform;-webkit-user-drag:none;user-select:none}
+.lightbox__img.is-anim{transition:transform .28s cubic-bezier(.22,.8,.3,1),opacity .28s}
+.lightbox__img.is-zoomed{cursor:grab;border-radius:0}
+.lightbox__info{flex:none;width:100%;padding:.8rem 1rem 1.1rem;text-align:center;transition:opacity .2s}
+.lightbox__cap{margin:0 auto;color:#f2f2f2;font-size:.95rem;max-width:60ch}
+.lightbox__count{margin:.35rem 0 0;font-size:.8rem;color:rgba(255,255,255,.6)}
+.lightbox__btn{position:fixed;z-index:2;display:grid;place-items:center;width:3rem;height:3rem;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:2rem;line-height:1;cursor:pointer;transition:opacity .2s}
 .lightbox__btn:hover{background:rgba(255,255,255,.28)}
 .lightbox__close{top:1rem;right:1rem}
 .lightbox__prev{left:1rem;top:50%;transform:translateY(-50%)}
 .lightbox__next{right:1rem;top:50%;transform:translateY(-50%)}
-@media (max-width:640px){.lightbox__prev,.lightbox__next{top:auto;bottom:1.2rem;transform:none}.lightbox__img{max-height:72vh}}
+.lightbox.is-zoomed .lightbox__info,.lightbox.is-zoomed .lightbox__prev,.lightbox.is-zoomed .lightbox__next{opacity:0;pointer-events:none}
+@media (hover:none) and (pointer:coarse){.lightbox__prev,.lightbox__next{display:none}}
+@media (max-width:640px){.lightbox__stage{padding-top:4.2rem}.lightbox__img{max-width:100vw;border-radius:0}}
 .lightbox__single .lightbox__prev,.lightbox__single .lightbox__next{display:none}
 
 .brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--font-head);font-weight:var(--head-weight);text-transform:var(--head-case);letter-spacing:var(--head-tracking);font-size:1.3rem;line-height:1.1}
@@ -500,42 +506,169 @@ ul{margin:0;padding:0;list-style:none}
 </footer><dialog class="lightbox" aria-label="Photo viewer">
   <button class="lightbox__btn lightbox__close" type="button" aria-label="Close">&times;</button>
   <button class="lightbox__btn lightbox__prev" type="button" aria-label="Previous photo">&#8249;</button>
-  <figure class="lightbox__fig"><img class="lightbox__img" src="" alt=""><figcaption class="lightbox__cap"></figcaption></figure>
+  <div class="lightbox__stage"><img class="lightbox__img" src="" alt="" draggable="false"></div>
+  <div class="lightbox__info"><p class="lightbox__cap"></p><p class="lightbox__count"></p></div>
   <button class="lightbox__btn lightbox__next" type="button" aria-label="Next photo">&#8250;</button>
 </dialog>
 <script>
+/* Photo viewer: swipe follows the finger, double-tap (or double-click) zooms, pinch zooms, drag to pan, swipe down to close */
 (function () {
   var links = Array.prototype.slice.call(document.querySelectorAll('a[data-zoom]'));
   var box = document.querySelector('.lightbox');
   if (!links.length || !box || typeof box.showModal !== 'function') return; // old browsers: the link opens the image itself
-  var img = box.querySelector('.lightbox__img'), cap = box.querySelector('.lightbox__cap'), cur = 0;
-  box.classList.toggle('lightbox__single', links.length < 2);
+  var stage = box.querySelector('.lightbox__stage'), img = box.querySelector('.lightbox__img');
+  var cap = box.querySelector('.lightbox__cap'), count = box.querySelector('.lightbox__count');
+  var single = links.length < 2, touch = matchMedia('(pointer:coarse)').matches;
+  box.classList.toggle('lightbox__single', single);
+
+  var cur = 0, busy = false;
+  var s = 1, tx = 0, ty = 0, dx = 0, dy = 0, ox = 0, oy = 0; // scale, pan, drag offset, zoom origin
+  var cache = {};
+
+  function preload(i) {
+    var src = links[(i + links.length) % links.length].getAttribute('href');
+    if (!cache[src]) { cache[src] = new Image(); cache[src].src = src; }
+  }
+  function captionOf(a) {
+    var fig = a.closest('figure'), fc = fig && fig.querySelector('figcaption');
+    if (!fc) return '';
+    var tag = fc.querySelector('.gallery-a__tag'), text = '';
+    fc.childNodes.forEach(function (n) { if (n !== tag) text += n.textContent; });
+    return (tag ? tag.textContent.trim() + ' · ' : '') + text.trim();
+  }
+  function render(anim) {
+    img.classList.toggle('is-anim', !!anim);
+    img.style.transformOrigin = ox + 'px ' + oy + 'px';
+    img.style.transform = 'translate3d(' + (tx + dx) + 'px,' + (ty + dy) + 'px,0) scale(' + s + ')';
+    var fade = s === 1 && dy > 0 ? Math.max(0.35, 1 - dy / 400) : 1;
+    img.style.opacity = fade;
+    box.classList.toggle('is-zoomed', s > 1.01);
+    img.classList.toggle('is-zoomed', s > 1.01);
+  }
+  function resetZoom(anim) { s = 1; tx = ty = dx = dy = 0; render(anim); }
   function show(i) {
     cur = (i + links.length) % links.length;
-    var a = links[cur], fig = a.closest('figure'), fc = fig && fig.querySelector('figcaption');
-    var thumb = a.querySelector('img');
+    var a = links[cur], thumb = a.querySelector('img');
     img.src = a.getAttribute('href');
     img.alt = thumb ? thumb.alt : '';
-    cap.textContent = fc ? fc.textContent : '';
+    cap.textContent = captionOf(a);
+    count.textContent = single ? '' : (cur + 1) + ' / ' + links.length + (touch ? '  ·  swipe for more, double-tap to zoom' : '');
+    s = 1; tx = ty = dx = dy = 0; render(false);
+    preload(cur + 1); preload(cur - 1);
   }
+  function go(dir) {
+    if (single || busy) return;
+    busy = true;
+    var w = stage.clientWidth;
+    if (s > 1) { s = 1; tx = ty = 0; }
+    dy = 0; dx = -dir * w; render(true);                 // slide the current photo out
+    setTimeout(function () {
+      show(cur + dir);
+      dx = dir * w * 0.6; render(false);                  // next photo waits just off screen
+      void img.offsetWidth;
+      dx = 0; render(true);                               // and glides in
+      setTimeout(function () { busy = false; }, 280);
+    }, 230);
+  }
+  function close() { box.close(); }
+  box.addEventListener('close', function () { document.documentElement.style.overflow = ''; resetZoom(false); });
+
   links.forEach(function (a, i) {
-    a.addEventListener('click', function (e) { e.preventDefault(); show(i); box.showModal(); });
+    a.addEventListener('click', function (e) {
+      e.preventDefault(); show(i); box.showModal();
+      document.documentElement.style.overflow = 'hidden';
+    });
   });
-  box.querySelector('.lightbox__close').addEventListener('click', function () { box.close(); });
-  box.querySelector('.lightbox__prev').addEventListener('click', function () { show(cur - 1); });
-  box.querySelector('.lightbox__next').addEventListener('click', function () { show(cur + 1); });
-  box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+  box.querySelector('.lightbox__close').addEventListener('click', close);
+  box.querySelector('.lightbox__prev').addEventListener('click', function () { go(-1); });
+  box.querySelector('.lightbox__next').addEventListener('click', function () { go(1); });
   box.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') show(cur - 1);
-    if (e.key === 'ArrowRight') show(cur + 1);
+    if (e.key === 'ArrowLeft') go(-1);
+    if (e.key === 'ArrowRight') go(1);
   });
-  var x0 = null;
-  box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, {passive: true});
-  box.addEventListener('touchend', function (e) {
-    if (x0 === null || links.length < 2) return;
-    var dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
-  });
+  box.addEventListener('click', function (e) { if (e.target === box || e.target === stage) close(); });
+
+  // keep the zoomed photo from being dragged past its own edges
+  function clamp() {
+    var w = img.offsetWidth, h = img.offsetHeight;
+    tx = Math.min(ox * (s - 1), Math.max(-(w - ox) * (s - 1), tx));
+    ty = Math.min(oy * (s - 1), Math.max(-(h - oy) * (s - 1), ty));
+  }
+  function zoomAt(clientX, clientY, scale) {
+    var r = img.getBoundingClientRect();
+    if (s === 1) { ox = (clientX - r.left); oy = (clientY - r.top); }
+    s = scale; tx = ty = 0; clamp(); render(true);
+  }
+  function toggleZoom(x, y) { if (s > 1.01) resetZoom(true); else zoomAt(x, y, 2.5); }
+
+  img.addEventListener('dblclick', function (e) { e.preventDefault(); toggleZoom(e.clientX, e.clientY); });
+
+  // mouse drag to pan a zoomed photo (desktop)
+  var md = null;
+  img.addEventListener('mousedown', function (e) { if (s > 1.01) { e.preventDefault(); md = {x: e.clientX - tx, y: e.clientY - ty}; } });
+  window.addEventListener('mousemove', function (e) { if (md) { tx = e.clientX - md.x; ty = e.clientY - md.y; clamp(); render(false); } });
+  window.addEventListener('mouseup', function () { md = null; });
+
+  // touch: swipe, swipe down to close, double-tap, pinch, pan
+  var t0 = null, pinch = null, lastTap = 0, lastX = 0, lastY = 0, moved = false, axis = null;
+  stage.addEventListener('touchstart', function (e) {
+    if (busy) return;
+    if (e.touches.length === 2) {
+      var a = e.touches[0], b = e.touches[1];
+      pinch = {d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), s: s};
+      if (s === 1) { var r = img.getBoundingClientRect(); ox = (a.clientX + b.clientX) / 2 - r.left; oy = (a.clientY + b.clientY) / 2 - r.top; }
+      t0 = null; dx = dy = 0;
+      return;
+    }
+    var p = e.touches[0];
+    t0 = {x: p.clientX, y: p.clientY, t: Date.now(), tx: tx, ty: ty};
+    moved = false; axis = null;
+  }, {passive: true});
+
+  stage.addEventListener('touchmove', function (e) {
+    e.preventDefault();
+    if (pinch && e.touches.length === 2) {
+      var a = e.touches[0], b = e.touches[1];
+      s = Math.min(4, Math.max(1, pinch.s * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pinch.d));
+      clamp(); render(false);
+      return;
+    }
+    if (!t0) return;
+    var p = e.touches[0], mx = p.clientX - t0.x, my = p.clientY - t0.y;
+    if (Math.abs(mx) > 6 || Math.abs(my) > 6) moved = true;
+    if (s > 1.01) { tx = t0.tx + mx; ty = t0.ty + my; clamp(); render(false); return; }
+    if (!axis && moved) axis = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+    if (axis === 'x') { dx = single ? mx * 0.25 : mx; dy = 0; }
+    if (axis === 'y') { dx = 0; dy = Math.max(0, my); }
+    render(false);
+  }, {passive: false});
+
+  stage.addEventListener('touchend', function (e) {
+    e.preventDefault();                                  // no extra mouse clicks/double-clicks after a touch
+    if (pinch) {
+      if (e.touches.length < 2) { pinch = null; if (s < 1.05) resetZoom(true); }
+      return;
+    }
+    if (!t0) return;
+    var p = e.changedTouches[0], now = Date.now();
+    if (!moved) {
+      if (e.target === stage) { t0 = null; close(); return; }   // tap on the dark area closes
+      if (now - lastTap < 300 && Math.hypot(p.clientX - lastX, p.clientY - lastY) < 30) {
+        toggleZoom(p.clientX, p.clientY); lastTap = 0;
+      } else { lastTap = now; lastX = p.clientX; lastY = p.clientY; }
+      t0 = null; return;
+    }
+    if (s > 1.01) { t0 = null; return; }
+    var dt = Math.max(1, now - t0.t), v = (p.clientX - t0.x) / dt;
+    if (axis === 'x' && !single && (Math.abs(dx) > stage.clientWidth * 0.18 || Math.abs(v) > 0.45)) {
+      go(dx < 0 ? 1 : -1);
+    } else if (axis === 'y' && (dy > 110 || (p.clientY - t0.y) / dt > 0.6)) {
+      close();
+    } else {
+      dx = dy = 0; render(true);                          // not far enough: spring back
+    }
+    t0 = null;
+  }, {passive: false});
 })();
 </script>
 <div class="callbar"><a class="callbar__call" href="tel:+14142043949"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.5l1.5 4.5-2.2 1.4a11 11 0 0 0 4.8 4.8L14 12l4.5 1.5V17A2.5 2.5 0 0 1 16 19.5 13.5 13.5 0 0 1 2.5 6 2.5 2.5 0 0 1 5 3.5z"/></svg><span>Call Dan</span></a><a class="callbar__text" href="sms:+14142043949"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-5 4z"/></svg><span>Text</span></a></div>
