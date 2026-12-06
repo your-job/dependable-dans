@@ -267,6 +267,10 @@ ul{margin:0;padding:0;list-style:none}
   .callbar{transition:transform .3s ease,opacity .3s ease}
   .callbar.is-hidden{transform:translateY(calc(100% + 1.5rem));opacity:0;pointer-events:none}
 }
+/* viewer: keep the photo clear of the window edge and the buttons; centre the counter */
+.lightbox__stage{padding:4.5rem 5.5rem .5rem}
+.lightbox__count{margin:.35rem auto 0}
+@media (max-width:640px){.lightbox__stage{padding:4.2rem 0 0}}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [
