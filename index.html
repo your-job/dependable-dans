@@ -250,16 +250,6 @@ ul{margin:0;padding:0;list-style:none}
 .callbar__wa{background:#25D366;color:#0B2A17!important;border-left:1px solid color-mix(in srgb,var(--primary-ink) 35%,transparent)}
 @media (max-width:760px){.callbar{align-items:stretch}.callbar a{white-space:nowrap}}
 @media (max-width:400px){.callbar a{padding:.85rem .6rem;font-size:.9rem;gap:.35rem}.callbar .ico{width:1.05rem;height:1.05rem}}
-.review-solo{background:var(--band);color:var(--band-ink)}
-.review-solo__in{max-width:54rem;text-align:center;display:grid;justify-items:center}
-.review-solo__kicker{font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin:0 0 1rem}
-.review-solo__stars{display:flex;gap:.25rem;color:#F2B33D;margin-bottom:1.4rem}
-.review-solo__stars .ico{width:1.5rem;height:1.5rem}
-.review-solo__quote{margin:0}
-.review-solo__quote p{font-family:var(--font-head);font-weight:var(--head-weight);letter-spacing:var(--head-tracking);font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.2;max-width:none;margin:0 0 1.6rem;text-wrap:balance}
-.review-solo__who{display:flex;flex-direction:column;gap:.15rem;margin:0}
-.review-solo__who strong{font-size:1.1rem}
-.review-solo__who span{font-size:.9rem;opacity:.75}
 .contact-b__meta > div:first-child{display:grid;gap:.8rem;align-content:start}
 .contact-b__meta a{color:inherit;text-underline-offset:3px}
 /* sticky call bar waits until the hero buttons have scrolled away, so the same buttons never show twice */
@@ -271,6 +261,23 @@ ul{margin:0;padding:0;list-style:none}
 .lightbox__stage{padding:4.5rem 5.5rem .5rem}
 .lightbox__count{margin:.35rem auto 0}
 @media (max-width:640px){.lightbox__stage{padding:4.2rem 0 0}}
+.rev{background:var(--band);color:var(--band-ink)}
+.rev__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 2rem;margin-bottom:2.5rem}
+.rev__head h2{margin:0}
+.rev__fave{display:inline-flex;align-items:center;gap:.5rem;margin:0;padding:.45rem .9rem;border:1px solid color-mix(in srgb,var(--band-ink) 40%,transparent);font-weight:600;font-size:.95rem}
+.rev__fave .ico{width:1.15rem;height:1.15rem}
+.rev__grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:1.25rem;align-items:stretch}
+.rev__card{margin:0;padding:1.8rem;display:flex;flex-direction:column;gap:1rem;background:color-mix(in srgb,var(--band-ink) 7%,transparent);border:1px solid color-mix(in srgb,var(--band-ink) 22%,transparent);min-width:0}
+.rev__card blockquote{margin:0;flex:1}
+.rev__card blockquote p{margin:0;max-width:none;font-size:1.05rem;line-height:1.55}
+.rev__card--big blockquote p{font-family:var(--font-head);font-weight:var(--head-weight);letter-spacing:var(--head-tracking);font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.2}
+.rev__stars{display:flex;gap:.2rem;color:#F2B33D}
+.rev__stars .ico{width:1.2rem;height:1.2rem}
+.rev__src{margin:0;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.rev__card figcaption{display:flex;flex-direction:column;gap:.1rem}
+.rev__card figcaption span{font-size:.9rem;opacity:.75}
+@media (max-width:960px){.rev__grid{grid-template-columns:1fr 1fr}.rev__card--big{grid-column:1/-1}}
+@media (max-width:620px){.rev__grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [
@@ -280,7 +287,7 @@ ul{margin:0;padding:0;list-style:none}
   "url": "https://your-job.github.io/dependable-dans/",
   "image": "https://your-job.github.io/dependable-dans/img/dan-truck.jpg",
   "telephone": "+1-414-204-3949", "email": "dependabledanthehandyman@gmail.com",
-  "founder": {"@type": "Person", "name": "Dan"},
+  "founder": {"@type": "Person", "name": "Dan"}, "foundingDate": "2018",
   "address": {"@type": "PostalAddress", "streetAddress": "169 W Martin Ln", "addressLocality": "Milwaukee", "addressRegion": "WI", "postalCode": "53207", "addressCountry": "US"},
   "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "07:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "07:00", "closes": "12:00"}],
   "areaServed": [{"@type": "Place", "name": "Town of Lake, Milwaukee, WI"}, {"@type": "Place", "name": "Bay View, Milwaukee, WI"}, {"@type": "City", "name": "St. Francis, WI"}, {"@type": "City", "name": "Cudahy, WI"}, {"@type": "City", "name": "South Milwaukee, WI"}, {"@type": "Place", "name": "Walker's Point, Milwaukee, WI"}, {"@type": "City", "name": "West Allis, WI"}, {"@type": "City", "name": "Oak Creek, WI"}],
@@ -450,22 +457,40 @@ ul{margin:0;padding:0;list-style:none}
       </figure>
     </div>
   </div>
-</section><section class="sec review-solo" id="review" aria-label="Customer review">
-  <div class="wrap review-solo__in">
-    <p class="review-solo__kicker">What a customer wrote on Google</p>
-    <div class="review-solo__stars" role="img" aria-label="5 out of 5 stars"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z"/></svg></div>
-    <blockquote class="review-solo__quote"><p>&ldquo;Great knowledge and pricing is fair. Dependable guy. The name speaks for itself&rdquo;</p></blockquote>
-    <p class="review-solo__who"><strong>Dalius Berukstis</strong><span>Google review</span></p>
+</section><section class="sec rev" id="review" aria-labelledby="rev-h">
+  <div class="wrap">
+    <div class="rev__head">
+      <h2 id="rev-h">What neighbors say about Dan</h2>
+      <p class="rev__fave"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg>Voted a Nextdoor Neighborhood Fave in 2022 and 2023</p>
+    </div>
+    <div class="rev__grid">
+      <figure class="rev__card rev__card--big">
+        <div class="rev__stars" role="img" aria-label="5 out of 5 stars"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z"/></svg></div>
+        <blockquote><p>&ldquo;Great knowledge and pricing is fair. Dependable guy. The name speaks for itself&rdquo;</p></blockquote>
+        <figcaption><strong>Dalius Berukstis</strong><span>Google review</span></figcaption>
+      </figure>
+      <figure class="rev__card">
+        <p class="rev__src">Recommended on Nextdoor</p>
+        <blockquote><p>&ldquo;Dan is dependable, honest and pleasant to deal with. He does a very professional job, good quality work. I would recommend him for your next work or repair. We were very happy with plumbing, electrical and dry wall service.&rdquo;</p></blockquote>
+        <figcaption><strong>Darlene</strong><span>West Allis · Nextdoor, August 2023</span></figcaption>
+      </figure>
+      <figure class="rev__card">
+        <div class="rev__stars" role="img" aria-label="5 out of 5 stars"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z"/></svg></div>
+        <blockquote><p>&ldquo;Dan did an outstanding job restoring my shed. He showed up on time and worked very hard to exceed my expectations. He is a very kind and nice person to do business with. Because of his awesome work, I have given him another project. His prices are fair and he goes above and beyond what is asked of him. I will surely call him again for more future projects.&rdquo;</p></blockquote>
+        <figcaption><strong>Yelp review</strong><span>Milwaukee</span></figcaption>
+      </figure>
+    </div>
   </div>
 </section><section class="sec about-b" id="about">
   <div class="wrap about-b__grid">
     <div>
       <h2>One handyman, four trades</h2>
-<p>Dependable Dan&#39;s Handyman Service is Dan and his black pickup, the one with the wood-grain sign on the door. He&#39;s based in the Town of Lake neighborhood on Milwaukee&#39;s south side and works the neighborhoods around it, taking on the plumbing, electrical, carpentry and painting jobs that are too small for a contractor.</p><p>Call Monday to Thursday between 7 AM and 6 PM, or Friday until noon. You can also email a few photos of the problem to get the conversation started.</p><p class="owner"><strong>Dan</strong><span>Owner, Dependable Dan&#39;s Handyman Service</span></p>    </div>
+<p>Dependable Dan&#39;s Handyman Service is Dan and his black pickup, the one with the wood-grain sign on the door. Dan is a lifelong Milwaukee resident and has run the business on his own since 2018. He&#39;s based in the Town of Lake neighborhood on Milwaukee&#39;s south side and works the neighborhoods around it, taking on the plumbing, electrical, carpentry and painting jobs that are too small for a contractor.</p><p>Call Monday to Thursday between 7 AM and 6 PM, or Friday until noon. You can also email a few photos of the problem to get the conversation started.</p><p class="owner"><strong>Dan</strong><span>Owner, Dependable Dan&#39;s Handyman Service</span></p>    </div>
     <aside class="card about-b__box" aria-label="At a glance">
       <h3>At a glance</h3>
       <ul class="checks">
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 4.5 4.5L19.5 6.5"/></svg><span>Plumbing, electrical, carpentry and painting from one person</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 4.5 4.5L19.5 6.5"/></svg><span>In business since 2018, Nextdoor Neighborhood Fave 2022 and 2023</span></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 4.5 4.5L19.5 6.5"/></svg><span>Small jobs welcome, the ones a contractor won&#39;t take</span></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 4.5 4.5L19.5 6.5"/></svg><span>Monday to Thursday 7 AM to 6 PM, Friday until noon</span></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 4.5 4.5L19.5 6.5"/></svg><span>South side and nearby suburbs, from Walker&#39;s Point down to Oak Creek</span></li>
